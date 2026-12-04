@@ -18,13 +18,17 @@ function renderPrice() {
     // console.log(name)
     const previousPrice = updatedPrice
     updatedPrice = getStockData().price
-    updatedPrice > previousPrice ? priceOfStock.textContent = `Price: ${updatedPrice}` 
-        : updatedPrice < previousPrice ? priceOfStock.textContent = `Price: ${updatedPrice}`
-        : priceOfStock.textContent = `Price: ${updatedPrice}`
+    priceOfStock.textContent = `Price: ${updatedPrice}`
+    const priceDirection = updatedPrice > previousPrice ? "green.png" 
+        : updatedPrice < previousPrice ? "red.png" 
+        : "grey.png"
+    priceIconElement.src = `Image/${priceDirection}`
+    priceOfStock.appendChild(priceIconElement)
 }
-// const priceIconElement = document.createElement("img")
-// priceIconElement.src = "Image/arrow-down-filled-triangle-svgrepo-com.svg"
-// priceIconElement.alt = "Price direction icon"
+const priceIconElement = document.createElement("img")
+priceIconElement.alt = "Price direction icon"
+priceIconElement.style.width = "15px"
+priceIconElement.style.marginLeft = "10px"
 
 
 // SETTING UP IMAGE ELEMENT
